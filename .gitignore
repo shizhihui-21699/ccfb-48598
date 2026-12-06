@@ -16,3 +16,10 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+generated-tickets/

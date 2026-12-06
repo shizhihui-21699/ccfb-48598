@@ -1,0 +1,222 @@
+{
+  "station": {
+    "id": "ST-QY-110",
+    "name": "110kV清源变电站",
+    "voltageLevel": "110kV",
+    "sourceNodes": ["BUS-I", "BUS-II"],
+    "nodes": [
+      { "id": "BUS-I", "name": "110kV I段母线（11017母线接地刀闸处）", "kind": "busbar" },
+      { "id": "BUS-II", "name": "110kV II段母线（11027母线接地刀闸处）", "kind": "busbar" },
+      { "id": "GROUND", "name": "接地网", "kind": "ground" },
+
+      { "id": "L1-M", "name": "河滨线101断路器母线侧节点", "kind": "bayNode" },
+      { "id": "L1-L", "name": "河滨线101断路器线路侧节点", "kind": "bayNode" },
+      { "id": "L1-LINE", "name": "110kV河滨线1017线路侧接地刀闸处", "kind": "terminal" },
+
+      { "id": "L2-M", "name": "望江线102断路器母线侧节点", "kind": "bayNode" },
+      { "id": "L2-L", "name": "望江线102断路器线路侧节点", "kind": "bayNode" },
+      { "id": "L2-LINE", "name": "110kV望江线1027线路侧接地刀闸处", "kind": "terminal" },
+
+      { "id": "L3-M", "name": "开发区线103断路器母线侧节点", "kind": "bayNode" },
+      { "id": "L3-L", "name": "开发区线103断路器线路侧节点", "kind": "bayNode" },
+      { "id": "L3-LINE", "name": "110kV开发区线1037线路侧接地刀闸处", "kind": "terminal" },
+
+      { "id": "T1-M", "name": "#1主变104断路器母线侧节点", "kind": "bayNode" },
+      { "id": "T1-L", "name": "#1主变104断路器主变侧节点", "kind": "bayNode" },
+      { "id": "T1-HV", "name": "#1主变1047接地刀闸处（主变110kV侧）", "kind": "terminal" },
+      { "id": "T1-NEUTRAL", "name": "#1主变1040中性点接地刀闸处", "kind": "neutral" },
+
+      { "id": "BC-I-NODE", "name": "母联100断路器I母侧节点", "kind": "bayNode" },
+      { "id": "BC-II-NODE", "name": "母联100断路器II母侧节点", "kind": "bayNode" },
+      { "id": "PTI-NODE", "name": "I母电压互感器1109刀闸侧节点", "kind": "bayNode" },
+      { "id": "PTII-NODE", "name": "II母电压互感器1108刀闸侧节点", "kind": "bayNode" }
+    ],
+    "bays": [
+      { "id": "BAY-L1", "name": "河滨线间隔", "code": "101", "kind": "line", "primaryBusId": "BUS-I",
+        "deviceIds": ["L1-CB", "L1-DS-I", "L1-DS-II", "L1-DS-L", "L1-ES-LINE"] },
+      { "id": "BAY-L2", "name": "望江线间隔", "code": "102", "kind": "line", "primaryBusId": "BUS-II",
+        "deviceIds": ["L2-CB", "L2-DS-I", "L2-DS-II", "L2-DS-L", "L2-ES-LINE"] },
+      { "id": "BAY-L3", "name": "开发区线间隔", "code": "103", "kind": "line", "primaryBusId": "BUS-I",
+        "deviceIds": ["L3-CB", "L3-DS-I", "L3-DS-II", "L3-DS-L", "L3-ES-LINE"] },
+      { "id": "BAY-T1", "name": "#1主变间隔", "code": "104", "kind": "transformer", "primaryBusId": "BUS-I",
+        "deviceIds": ["T1-CB", "T1-DS-I", "T1-DS-II", "T1-DS-L", "T1-ES-HV", "T1-ES-N"] },
+      { "id": "BAY-BC", "name": "母联间隔", "code": "100", "kind": "busCoupler", "primaryBusId": "BUS-I",
+        "deviceIds": ["BC-CB", "BC-DS-I", "BC-DS-II"] },
+      { "id": "BAY-PTI", "name": "I母PT间隔", "code": "1109", "kind": "voltageTransformer", "primaryBusId": "BUS-I",
+        "deviceIds": ["PTI-DS"] },
+      { "id": "BAY-PTII", "name": "II母PT间隔", "code": "1108", "kind": "voltageTransformer", "primaryBusId": "BUS-II",
+        "deviceIds": ["PTII-DS"] }
+    ],
+    "devices": [
+      { "id": "L1-CB", "code": "101", "name": "110kV河滨线101断路器", "kind": "circuitBreaker", "bayId": "BAY-L1",
+        "nodeA": "L1-M", "nodeB": "L1-L" },
+      { "id": "L1-DS-I", "code": "1011", "name": "110kV河滨线1011隔离开关（I母侧）", "kind": "disconnector", "bayId": "BAY-L1",
+        "nodeA": "BUS-I", "nodeB": "L1-M", "role": "busI", "busId": "BUS-I" },
+      { "id": "L1-DS-II", "code": "1012", "name": "110kV河滨线1012隔离开关（II母侧）", "kind": "disconnector", "bayId": "BAY-L1",
+        "nodeA": "BUS-II", "nodeB": "L1-M", "role": "busII", "busId": "BUS-II" },
+      { "id": "L1-DS-L", "code": "1013", "name": "110kV河滨线1013隔离开关（线路侧）", "kind": "disconnector", "bayId": "BAY-L1",
+        "nodeA": "L1-L", "nodeB": "L1-LINE", "role": "load" },
+      { "id": "L1-ES-LINE", "code": "1017", "name": "110kV河滨线1017接地刀闸（线路侧）", "kind": "groundingSwitch", "bayId": "BAY-L1",
+        "nodeA": "L1-LINE", "nodeB": "GROUND", "groundedNodeId": "L1-LINE", "includeInBayMaintenance": true },
+
+      { "id": "L2-CB", "code": "102", "name": "110kV望江线102断路器", "kind": "circuitBreaker", "bayId": "BAY-L2",
+        "nodeA": "L2-M", "nodeB": "L2-L" },
+      { "id": "L2-DS-I", "code": "1021", "name": "110kV望江线1021隔离开关（I母侧）", "kind": "disconnector", "bayId": "BAY-L2",
+        "nodeA": "BUS-I", "nodeB": "L2-M", "role": "busI", "busId": "BUS-I" },
+      { "id": "L2-DS-II", "code": "1022", "name": "110kV望江线1022隔离开关（II母侧）", "kind": "disconnector", "bayId": "BAY-L2",
+        "nodeA": "BUS-II", "nodeB": "L2-M", "role": "busII", "busId": "BUS-II" },
+      { "id": "L2-DS-L", "code": "1023", "name": "110kV望江线1023隔离开关（线路侧）", "kind": "disconnector", "bayId": "BAY-L2",
+        "nodeA": "L2-L", "nodeB": "L2-LINE", "role": "load" },
+      { "id": "L2-ES-LINE", "code": "1027", "name": "110kV望江线1027接地刀闸（线路侧）", "kind": "groundingSwitch", "bayId": "BAY-L2",
+        "nodeA": "L2-LINE", "nodeB": "GROUND", "groundedNodeId": "L2-LINE", "includeInBayMaintenance": true },
+
+      { "id": "L3-CB", "code": "103", "name": "110kV开发区线103断路器", "kind": "circuitBreaker", "bayId": "BAY-L3",
+        "nodeA": "L3-M", "nodeB": "L3-L" },
+      { "id": "L3-DS-I", "code": "1031", "name": "110kV开发区线1031隔离开关（I母侧）", "kind": "disconnector", "bayId": "BAY-L3",
+        "nodeA": "BUS-I", "nodeB": "L3-M", "role": "busI", "busId": "BUS-I" },
+      { "id": "L3-DS-II", "code": "1032", "name": "110kV开发区线1032隔离开关（II母侧）", "kind": "disconnector", "bayId": "BAY-L3",
+        "nodeA": "BUS-II", "nodeB": "L3-M", "role": "busII", "busId": "BUS-II" },
+      { "id": "L3-DS-L", "code": "1033", "name": "110kV开发区线1033隔离开关（线路侧）", "kind": "disconnector", "bayId": "BAY-L3",
+        "nodeA": "L3-L", "nodeB": "L3-LINE", "role": "load" },
+      { "id": "L3-ES-LINE", "code": "1037", "name": "110kV开发区线1037接地刀闸（线路侧）", "kind": "groundingSwitch", "bayId": "BAY-L3",
+        "nodeA": "L3-LINE", "nodeB": "GROUND", "groundedNodeId": "L3-LINE", "includeInBayMaintenance": true },
+
+      { "id": "T1-CB", "code": "104", "name": "#1主变110kV侧104断路器", "kind": "circuitBreaker", "bayId": "BAY-T1",
+        "nodeA": "T1-M", "nodeB": "T1-L" },
+      { "id": "T1-DS-I", "code": "1041", "name": "#1主变1041隔离开关（I母侧）", "kind": "disconnector", "bayId": "BAY-T1",
+        "nodeA": "BUS-I", "nodeB": "T1-M", "role": "busI", "busId": "BUS-I" },
+      { "id": "T1-DS-II", "code": "1042", "name": "#1主变1042隔离开关（II母侧）", "kind": "disconnector", "bayId": "BAY-T1",
+        "nodeA": "BUS-II", "nodeB": "T1-M", "role": "busII", "busId": "BUS-II" },
+      { "id": "T1-DS-L", "code": "1043", "name": "#1主变1043隔离开关（主变侧）", "kind": "disconnector", "bayId": "BAY-T1",
+        "nodeA": "T1-L", "nodeB": "T1-HV", "role": "load" },
+      { "id": "T1-ES-HV", "code": "1047", "name": "#1主变1047接地刀闸（110kV侧）", "kind": "groundingSwitch", "bayId": "BAY-T1",
+        "nodeA": "T1-HV", "nodeB": "GROUND", "groundedNodeId": "T1-HV", "includeInBayMaintenance": true },
+      { "id": "T1-ES-N", "code": "1040", "name": "#1主变1040中性点接地刀闸", "kind": "groundingSwitch", "bayId": "BAY-T1",
+        "nodeA": "T1-NEUTRAL", "nodeB": "GROUND", "groundedNodeId": "T1-NEUTRAL", "includeInBayMaintenance": false },
+
+      { "id": "BC-CB", "code": "100", "name": "110kV母联100断路器", "kind": "circuitBreaker", "bayId": "BAY-BC",
+        "nodeA": "BC-I-NODE", "nodeB": "BC-II-NODE", "controlFuseCode": "100RD" },
+      { "id": "BC-DS-I", "code": "1001", "name": "110kV母联1001隔离开关（I母侧）", "kind": "disconnector", "bayId": "BAY-BC",
+        "nodeA": "BUS-I", "nodeB": "BC-I-NODE", "role": "busI", "busId": "BUS-I" },
+      { "id": "BC-DS-II", "code": "1002", "name": "110kV母联1002隔离开关（II母侧）", "kind": "disconnector", "bayId": "BAY-BC",
+        "nodeA": "BUS-II", "nodeB": "BC-II-NODE", "role": "busII", "busId": "BUS-II" },
+
+      { "id": "PTI-DS", "code": "1109", "name": "110kV I段母线电压互感器1109隔离开关", "kind": "disconnector", "bayId": "BAY-PTI",
+        "nodeA": "BUS-I", "nodeB": "PTI-NODE", "role": "other", "busId": "BUS-I", "noLoadOperationAllowed": true },
+      { "id": "PTII-DS", "code": "1108", "name": "110kV II段母线电压互感器1108隔离开关", "kind": "disconnector", "bayId": "BAY-PTII",
+        "nodeA": "BUS-II", "nodeB": "PTII-NODE", "role": "other", "busId": "BUS-II", "noLoadOperationAllowed": true },
+
+      { "id": "BUSI-ES", "code": "11017", "name": "110kV I段母线11017接地刀闸", "kind": "groundingSwitch",
+        "nodeA": "BUS-I", "nodeB": "GROUND", "busId": "BUS-I", "groundedNodeId": "BUS-I" },
+      { "id": "BUSII-ES", "code": "11027", "name": "110kV II段母线11027接地刀闸", "kind": "groundingSwitch",
+        "nodeA": "BUS-II", "nodeB": "GROUND", "busId": "BUS-II", "groundedNodeId": "BUS-II" }
+    ]
+  },
+
+  "defaultPositions": {
+    "L1-CB": "closed", "L1-DS-I": "closed", "L1-DS-II": "open", "L1-DS-L": "closed", "L1-ES-LINE": "open",
+    "L2-CB": "closed", "L2-DS-I": "open", "L2-DS-II": "closed", "L2-DS-L": "closed", "L2-ES-LINE": "open",
+    "L3-CB": "closed", "L3-DS-I": "closed", "L3-DS-II": "open", "L3-DS-L": "closed", "L3-ES-LINE": "open",
+    "T1-CB": "closed", "T1-DS-I": "closed", "T1-DS-II": "open", "T1-DS-L": "closed",
+    "T1-ES-HV": "open", "T1-ES-N": "open",
+    "BC-CB": "closed", "BC-DS-I": "closed", "BC-DS-II": "closed",
+    "PTI-DS": "closed", "PTII-DS": "closed",
+    "BUSI-ES": "open", "BUSII-ES": "open"
+  },
+
+  "scenarios": [
+    {
+      "id": "S1-L1-OUT-MAINT",
+      "title": "场景一｜单间隔停电检修：110kV河滨线101 运行→检修（标准票）",
+      "description": "最经典的停电顺序：拉断路器→拉线路侧刀闸→拉I母侧刀闸→验电→合线路侧接地刀闸。逐设备位置检查单列。",
+      "policy": "standard",
+      "compareBaseline": false,
+      "request": {
+        "commandNo": "DD-110-2026-1207-01",
+        "task": "110kV河滨线101间隔由运行转检修",
+        "bays": [ { "bayId": "BAY-L1", "targetMode": "maintenance" } ],
+        "buses": []
+      }
+    },
+    {
+      "id": "S2-L1-RESTORE",
+      "title": "场景二｜单间隔送电：110kV河滨线101 检修→运行（恢复接I母）",
+      "description": "停电逆序：先拉开1017接地刀闸，再合I母侧刀闸1011、线路侧刀闸1013，最后合断路器101。",
+      "policy": "standard",
+      "initialOverrides": {
+        "L1-CB": "open",
+        "L1-DS-I": "open",
+        "L1-DS-L": "open",
+        "L1-ES-LINE": "closed"
+      },
+      "request": {
+        "commandNo": "DD-110-2026-1207-02",
+        "task": "110kV河滨线101间隔由检修转运行（恢复接I段母线）",
+        "bays": [ { "bayId": "BAY-L1", "targetMode": "running", "targetBusId": "BUS-I" } ],
+        "buses": []
+      }
+    },
+    {
+      "id": "S3-L2-TRANSFER",
+      "title": "场景三｜双母线倒母线：110kV望江线102 由II母倒至I母（标准票）",
+      "description": "先检查/合上母联100，取下其操作电源熔断器100RD；102间隔先合I母侧1021、后拉II母侧1022（等电位先合后拉）；最后装回熔断器。",
+      "policy": "standard",
+      "compareBaseline": false,
+      "request": {
+        "commandNo": "DD-110-2026-1207-03",
+        "task": "110kV望江线102间隔由II段母线倒至I段母线运行",
+        "bays": [ { "bayId": "BAY-L2", "targetMode": "running", "targetBusId": "BUS-I" } ],
+        "buses": []
+      }
+    },
+    {
+      "id": "S4-MULTI-TRANSFER",
+      "title": "场景四｜两个间隔同时倒母线：河滨线101、开发区线103 由I母倒至II母（紧凑票）",
+      "description": "母联准备只做一次；两间隔目标母线侧刀闸先全部合、原母线侧刀闸后全部拉，层末汇总检查。与分别开两张票对比步数。",
+      "policy": "compact",
+      "compareBaseline": true,
+      "request": {
+        "commandNo": "DD-110-2026-1207-04",
+        "task": "110kV河滨线101、开发区线103间隔由I段母线倒至II段母线运行",
+        "bays": [
+          { "bayId": "BAY-L1", "targetMode": "running", "targetBusId": "BUS-II" },
+          { "bayId": "BAY-L3", "targetMode": "running", "targetBusId": "BUS-II" }
+        ],
+        "buses": []
+      }
+    },
+    {
+      "id": "S5-MULTI-OUTAGE",
+      "title": "场景五｜一次停两个间隔：河滨线101、开发区线103 运行→检修（紧凑票）",
+      "description": "按层级切片：先依次拉开两台断路器，再拉两台线路侧刀闸，再拉两台I母侧刀闸；每个接地点逐点验电后合接地刀闸。步数少于两张标准票且每间隔序不变。",
+      "policy": "compact",
+      "compareBaseline": true,
+      "request": {
+        "commandNo": "DD-110-2026-1207-05",
+        "task": "110kV河滨线101、开发区线103间隔由运行转检修",
+        "bays": [
+          { "bayId": "BAY-L1", "targetMode": "maintenance" },
+          { "bayId": "BAY-L3", "targetMode": "maintenance" }
+        ],
+        "buses": []
+      }
+    },
+    {
+      "id": "S6-BUSI-MAINT",
+      "title": "场景六｜110kV I段母线转检修（倒母线+母联隔离+母线验电接地，复合票）",
+      "description": "先把原接I母的河滨线101、开发区线103、#1主变104全部倒至II母；再拉开母联100及其I母侧1001、拉开I母PT刀闸1109；I母验明无电后合母线接地刀闸11017。",
+      "policy": "compact",
+      "compareBaseline": false,
+      "request": {
+        "commandNo": "DD-110-2026-1207-06",
+        "task": "110kV I段母线由运行转检修（各I母间隔倒至II母后隔离接地）",
+        "bays": [
+          { "bayId": "BAY-L1", "targetMode": "running", "targetBusId": "BUS-II" },
+          { "bayId": "BAY-L3", "targetMode": "running", "targetBusId": "BUS-II" },
+          { "bayId": "BAY-T1", "targetMode": "running", "targetBusId": "BUS-II" }
+        ],
+        "buses": [ { "busId": "BUS-I", "target": "maintenanceGrounded" } ]
+      }
+    }
+  ]
+}

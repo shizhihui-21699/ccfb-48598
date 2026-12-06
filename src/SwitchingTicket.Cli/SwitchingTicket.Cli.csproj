@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>SwitchingTicket.Cli</RootNamespace>
+    <AssemblyName>sticket</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SwitchingTicket.Core\SwitchingTicket.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 样例站随输出目录发布，便于 CLI / 测试直接加载 -->
+    <None Include="..\..\samples\**\*.*" Link="samples\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

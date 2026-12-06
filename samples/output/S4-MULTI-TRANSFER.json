@@ -1,0 +1,327 @@
+{
+  "id": "TKT-S4-MULTI-TRANSFER",
+  "stationId": "ST-QY-110",
+  "stationName": "110kV\u6E05\u6E90\u53D8\u7535\u7AD9",
+  "task": "110kV\u6CB3\u6EE8\u7EBF101\u3001\u5F00\u53D1\u533A\u7EBF103\u95F4\u9694\u7531I\u6BB5\u6BCD\u7EBF\u5012\u81F3II\u6BB5\u6BCD\u7EBF\u8FD0\u884C",
+  "commandNo": "DD-110-2026-1207-04",
+  "policyName": "AggregateGates",
+  "steps": [
+    {
+      "order": 1,
+      "kind": "prepare",
+      "title": "\u6838\u5BF9\u8C03\u5EA6\u547D\u4EE4\u53CA\u64CD\u4F5C\u4EFB\u52A1\uFF08110kV\u6CB3\u6EE8\u7EBF101\u3001\u5F00\u53D1\u533A\u7EBF103\u95F4\u9694\u7531I\u6BB5\u6BCD\u7EBF\u5012\u81F3II\u6BB5\u6BCD\u7EBF\u8FD0\u884C\uFF09\uFF0C\u6838\u5BF9\u8BBE\u5907\u53CC\u91CD\u540D\u79F0\uFF08\u540D\u79F0\u3001\u7F16\u53F7\uFF09\u4E0E\u73B0\u573A\u4E00\u81F4",
+      "deviceId": null,
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [],
+      "tags": [],
+      "detail": null
+    },
+    {
+      "order": 2,
+      "kind": "check",
+      "title": "\u68C0\u67E5110kV\u6BCD\u8054100\u65AD\u8DEF\u5668\u786E\u5728\u5408\u95F8\u4F4D\u7F6E",
+      "deviceId": "BC-CB",
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [
+        {
+          "deviceId": "BC-CB",
+          "expected": "closed"
+        }
+      ],
+      "tags": [
+        "transfer-prologue"
+      ],
+      "detail": null
+    },
+    {
+      "order": 3,
+      "kind": "fuseOperation",
+      "title": "\u53D6\u4E0B110kV\u6BCD\u8054100\u65AD\u8DEF\u5668\u64CD\u4F5C\u7535\u6E90\u7194\u65AD\u5668\uFF08\u7F16\u53F7100RD\uFF09",
+      "deviceId": "BC-CB",
+      "nodeId": null,
+      "action": null,
+      "fuseAction": "remove",
+      "assertions": [],
+      "tags": [
+        "transfer-prologue"
+      ],
+      "detail": null
+    },
+    {
+      "order": 4,
+      "kind": "operateDevice",
+      "title": "\u5408\u4E0A110kV\u6CB3\u6EE8\u7EBF1012\u9694\u79BB\u5F00\u5173\uFF08II\u6BCD\u4FA7\uFF09",
+      "deviceId": "L1-DS-II",
+      "nodeId": null,
+      "action": "close",
+      "fuseAction": null,
+      "assertions": [],
+      "tags": [
+        "transfer-ds"
+      ],
+      "detail": null
+    },
+    {
+      "order": 5,
+      "kind": "operateDevice",
+      "title": "\u5408\u4E0A110kV\u5F00\u53D1\u533A\u7EBF1032\u9694\u79BB\u5F00\u5173\uFF08II\u6BCD\u4FA7\uFF09",
+      "deviceId": "L3-DS-II",
+      "nodeId": null,
+      "action": "close",
+      "fuseAction": null,
+      "assertions": [],
+      "tags": [
+        "transfer-ds"
+      ],
+      "detail": null
+    },
+    {
+      "order": 6,
+      "kind": "check",
+      "title": "\u68C0\u67E51012\u30011032\u6BCD\u7EBF\u4FA7\u9694\u79BB\u5F00\u5173\u786E\u5728\u5408\u95F8\u4F4D\u7F6E",
+      "deviceId": null,
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [
+        {
+          "deviceId": "L1-DS-II",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L3-DS-II",
+          "expected": "closed"
+        }
+      ],
+      "tags": [
+        "transfer-gate"
+      ],
+      "detail": "1012=110kV\u6CB3\u6EE8\u7EBF1012\u9694\u79BB\u5F00\u5173\uFF08II\u6BCD\u4FA7\uFF09\uFF1B1032=110kV\u5F00\u53D1\u533A\u7EBF1032\u9694\u79BB\u5F00\u5173\uFF08II\u6BCD\u4FA7\uFF09"
+    },
+    {
+      "order": 7,
+      "kind": "operateDevice",
+      "title": "\u62C9\u5F00110kV\u6CB3\u6EE8\u7EBF1011\u9694\u79BB\u5F00\u5173\uFF08I\u6BCD\u4FA7\uFF09",
+      "deviceId": "L1-DS-I",
+      "nodeId": null,
+      "action": "open",
+      "fuseAction": null,
+      "assertions": [],
+      "tags": [
+        "transfer-ds"
+      ],
+      "detail": null
+    },
+    {
+      "order": 8,
+      "kind": "operateDevice",
+      "title": "\u62C9\u5F00110kV\u5F00\u53D1\u533A\u7EBF1031\u9694\u79BB\u5F00\u5173\uFF08I\u6BCD\u4FA7\uFF09",
+      "deviceId": "L3-DS-I",
+      "nodeId": null,
+      "action": "open",
+      "fuseAction": null,
+      "assertions": [],
+      "tags": [
+        "transfer-ds"
+      ],
+      "detail": null
+    },
+    {
+      "order": 9,
+      "kind": "check",
+      "title": "\u68C0\u67E51011\u30011031\u6BCD\u7EBF\u4FA7\u9694\u79BB\u5F00\u5173\u786E\u5728\u5206\u95F8\u4F4D\u7F6E",
+      "deviceId": null,
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [
+        {
+          "deviceId": "L1-DS-I",
+          "expected": "open"
+        },
+        {
+          "deviceId": "L3-DS-I",
+          "expected": "open"
+        }
+      ],
+      "tags": [
+        "transfer-gate"
+      ],
+      "detail": "1011=110kV\u6CB3\u6EE8\u7EBF1011\u9694\u79BB\u5F00\u5173\uFF08I\u6BCD\u4FA7\uFF09\uFF1B1031=110kV\u5F00\u53D1\u533A\u7EBF1031\u9694\u79BB\u5F00\u5173\uFF08I\u6BCD\u4FA7\uFF09"
+    },
+    {
+      "order": 10,
+      "kind": "check",
+      "title": "\u68C0\u67E5110kV\u6BCD\u8054100\u65AD\u8DEF\u5668\u786E\u5728\u5408\u95F8\u4F4D\u7F6E",
+      "deviceId": "BC-CB",
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [
+        {
+          "deviceId": "BC-CB",
+          "expected": "closed"
+        }
+      ],
+      "tags": [
+        "transfer-epilogue"
+      ],
+      "detail": null
+    },
+    {
+      "order": 11,
+      "kind": "check",
+      "title": "\u68C0\u67E51001\u30011002\u6BCD\u7EBF\u4FA7\u9694\u79BB\u5F00\u5173\u786E\u5728\u5408\u95F8\u4F4D\u7F6E",
+      "deviceId": null,
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [
+        {
+          "deviceId": "BC-DS-I",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "BC-DS-II",
+          "expected": "closed"
+        }
+      ],
+      "tags": [
+        "transfer-epilogue"
+      ],
+      "detail": "1001=110kV\u6BCD\u80541001\u9694\u79BB\u5F00\u5173\uFF08I\u6BCD\u4FA7\uFF09\uFF1B1002=110kV\u6BCD\u80541002\u9694\u79BB\u5F00\u5173\uFF08II\u6BCD\u4FA7\uFF09"
+    },
+    {
+      "order": 12,
+      "kind": "fuseOperation",
+      "title": "\u88C5\u4E0A110kV\u6BCD\u8054100\u65AD\u8DEF\u5668\u64CD\u4F5C\u7535\u6E90\u7194\u65AD\u5668\uFF08\u7F16\u53F7100RD\uFF09",
+      "deviceId": "BC-CB",
+      "nodeId": null,
+      "action": null,
+      "fuseAction": "restore",
+      "assertions": [],
+      "tags": [
+        "transfer-epilogue"
+      ],
+      "detail": null
+    },
+    {
+      "order": 13,
+      "kind": "check",
+      "title": "\u5168\u9762\u6838\u5BF9\u672C\u7968\u6240\u5217\u8BBE\u5907\u4F4D\u7F6E\u53CA\u4FE1\u53F7\u6307\u793A\uFF0C\u5747\u7B26\u5408\u201C110kV\u6CB3\u6EE8\u7EBF101\u3001\u5F00\u53D1\u533A\u7EBF103\u95F4\u9694\u7531I\u6BB5\u6BCD\u7EBF\u5012\u81F3II\u6BB5\u6BCD\u7EBF\u8FD0\u884C\u201D\u8981\u6C42",
+      "deviceId": null,
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [
+        {
+          "deviceId": "L1-CB",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L1-DS-L",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L1-DS-I",
+          "expected": "open"
+        },
+        {
+          "deviceId": "L1-DS-II",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L1-ES-LINE",
+          "expected": "open"
+        },
+        {
+          "deviceId": "L3-CB",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L3-DS-L",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L3-DS-I",
+          "expected": "open"
+        },
+        {
+          "deviceId": "L3-DS-II",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "L3-ES-LINE",
+          "expected": "open"
+        },
+        {
+          "deviceId": "BC-CB",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "BC-DS-I",
+          "expected": "closed"
+        },
+        {
+          "deviceId": "BC-DS-II",
+          "expected": "closed"
+        }
+      ],
+      "tags": [
+        "final-verification"
+      ],
+      "detail": null
+    },
+    {
+      "order": 14,
+      "kind": "notice",
+      "title": "\u5168\u90E8\u64CD\u4F5C\u5B8C\u6BD5\uFF0C\u590D\u67E5\u65E0\u8BEF\uFF0C\u5411\u8C03\u5EA6\uFF08\u8FD0\u7EF4\u73ED\u503C\u73ED\u8D1F\u8D23\u4EBA\uFF09\u6C47\u62A5\u64CD\u4F5C\u5B8C\u6210",
+      "deviceId": null,
+      "nodeId": null,
+      "action": null,
+      "fuseAction": null,
+      "assertions": [],
+      "tags": [],
+      "detail": null
+    }
+  ],
+  "expectedFinalPositions": {
+    "L1-CB": "closed",
+    "L1-DS-L": "closed",
+    "L1-DS-I": "open",
+    "L1-DS-II": "closed",
+    "L1-ES-LINE": "open",
+    "L3-CB": "closed",
+    "L3-DS-L": "closed",
+    "L3-DS-I": "open",
+    "L3-DS-II": "closed",
+    "L3-ES-LINE": "open",
+    "BC-CB": "closed",
+    "BC-DS-I": "closed",
+    "BC-DS-II": "closed"
+  },
+  "issues": [],
+  "stats": {
+    "totalSteps": 14,
+    "deviceOperationSteps": 4,
+    "fuseSteps": 2,
+    "checkSteps": 6,
+    "voltageTestSteps": 0,
+    "prepareOrNoticeSteps": 2,
+    "distinctOperatedDevices": 4,
+    "separateTicketsTotalSteps": 28,
+    "savedSteps": 14,
+    "operationLikeSteps": 6
+  },
+  "notes": [
+    "\u5012\u6BCD\u7EBF\u671F\u95F4\u6BCD\u8054\u65AD\u8DEF\u5668\u4FDD\u6301\u5408\u95F8\u4E14\u5176\u64CD\u4F5C\u7535\u6E90\u88AB\u53D6\u4E0B\uFF0C\u4FDD\u8BC1\u4E24\u6BB5\u6BCD\u7EBF\u7B49\u7535\u4F4D\uFF1B\u5404\u6BCD\u7EBF\u4FA7\u5200\u95F8\u6309\u201C\u5148\u5408\u540E\u62C9\u201D\u64CD\u4F5C\uFF0C\u5C5E\u7B49\u7535\u4F4D\u64CD\u4F5C\uFF0C\u4E0D\u5E26\u8D1F\u8377\u62C9\u5408\u3002"
+  ],
+  "generatedAt": "2026-12-07T01:03:30.034379+08:00",
+  "isValid": true,
+  "errors": [],
+  "warnings": []
+}
